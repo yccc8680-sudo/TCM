@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#173824">
+  <meta name="description" content="泰山药用植物野外认药小助手，用于药用植物实习教学和科普。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231f5135'/%3E%3Cpath d='M48 14c-18 1-29 10-33 23-2 7 0 12 4 15 2-13 11-22 27-28-12 8-19 17-21 31' fill='none' stroke='%23fffefa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>泰山药用植物 · 野外认药小助手</title>
+  <style>
+    :root {
+      --ink: #1c2b20;
+      --ink-soft: #526056;
+      --paper: #f3f1e9;
+      --paper-deep: #e8e4d8;
+      --card: #fffefa;
+      --forest: #1f5135;
+      --forest-deep: #143622;
+      --forest-pale: #e5ece2;
+      --moss: #718069;
+      --red: #a63a2c;
+      --red-pale: #f8e8e3;
+      --ochre: #976630;
+      --line: #d8d4c7;
+      --line-dark: rgba(255, 255, 255, 0.22);
+      --shadow: 0 12px 34px rgba(35, 45, 34, 0.08);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --page: 1280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(151, 102, 48, 0.42);
+      outline-offset: 2px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(12, 28, 17, 0.9) 0%, rgba(12, 28, 17, 0.62) 43%, rgba(12, 28, 17, 0.08) 83%),
+        linear-gradient(0deg, rgba(10, 25, 15, 0.54) 0%, rgba(10, 25, 15, 0.02) 62%),
+        url("bg.jpg") center 58% / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 42%;
+      height: 58%;
+      pointer-events: none;
+      background: linear-gradient(135deg, transparent 35%, rgba(9, 25, 15, 0.15) 100%);
+    }
+
+    .site-nav {
+      position: relative;
+      z-index: 3;
+      width: min(var(--page), calc(100% - 72px));
+      height: 82px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+    }
+
+    .brand-mark .icon {
+      width: 21px;
+      height: 21px;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 1px;
+    }
+
+    .brand-copy b {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.15;
+    }
+
+    .brand-copy small {
+      color: rgba(255, 255, 255, 0.64);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.82);
+      background: transparent;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: color 160ms ease, background 160ms ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .fav-count {
+      min-width: 19px;
+      height: 19px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+      border-radius: 20px;
+      color: var(--forest-deep);
+      background: #e9d8b8;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(var(--page), calc(100% - 72px));
+      min-height: 478px;
+      margin: 0 auto;
+      padding: 80px 0 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-main {
+      max-width: 720px;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.23em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 700;
+      text-shadow: 0 4px 26px rgba(4, 16, 8, 0.24);
+    }
+
+    .title-main {
+      display: block;
+      font-size: clamp(44px, 5vw, 68px);
+      line-height: 1.08;
+      letter-spacing: 0.08em;
+    }
+
+    .title-sub {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+      font-family: var(--sans);
+      font-size: clamp(18px, 2.1vw, 25px);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+    }
+
+    .title-sub::after {
+      content: "";
+      width: 56px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      line-height: 1.9;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 42px;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .hero-stat {
+      min-width: 108px;
+      padding-right: 28px;
+    }
+
+    .hero-stat + .hero-stat {
+      padding-left: 28px;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 7px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-location {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 4px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-align: right;
+    }
+
+    .hero-location .icon {
+      width: 17px;
+      height: 17px;
+      color: #e4d1a9;
+    }
+
+    .verse-band {
+      color: var(--forest-deep);
+      background: #e7e1d2;
+      border-bottom: 1px solid #d8d1bf;
+    }
+
+    .verse-inner {
+      width: min(var(--page), calc(100% - 72px));
+      min-height: 58px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .verse-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+    }
+
+    .verse-text::before {
+      content: "“";
+      color: var(--ochre);
+      font-size: 30px;
+      line-height: 0.8;
+    }
+
+    .verse-source {
+      color: #6c7168;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+    }
+
+    .main-content {
+      background:
+        linear-gradient(rgba(51, 72, 54, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 72, 54, 0.028) 1px, transparent 1px),
+        var(--paper);
+      background-size: 64px 64px;
+    }
+
+    .atlas {
+      width: min(var(--page), calc(100% - 72px));
+      margin: 0 auto;
+      padding: 68px 0 88px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+      margin-bottom: 33px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ochre);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+    }
+
+    .section-note {
+      max-width: 390px;
+      margin: 0 0 4px;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    .atlas-layout {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 46px;
+      align-items: start;
+    }
+
+    .filter-rail {
+      position: sticky;
+      top: 22px;
+      max-height: calc(100vh - 44px);
+      overflow-y: auto;
+      padding-right: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #b8b3a5 transparent;
+    }
+
+    .filter-rail::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .filter-rail::-webkit-scrollbar-thumb {
+      border-radius: 4px;
+      background: #b8b3a5;
+    }
+
+    .filter-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-title-row h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0.12em;
+    }
+
+    .text-button {
+      padding: 3px 0;
+      border: 0;
+      color: var(--ink-soft);
+      background: transparent;
+      font-size: 11px;
+      text-decoration: underline;
+      text-decoration-color: #ada696;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .text-button:hover {
+      color: var(--forest);
+    }
+
+    .filter-group + .filter-group {
+      margin-top: 25px;
+    }
+
+    .filter-group-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .filter-group-head span:first-child {
+      color: var(--ochre);
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-option {
+      min-height: 31px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid #cfcabc;
+      border-radius: 4px;
+      color: #485147;
+      background: rgba(255, 254, 250, 0.58);
+      font-size: 12px;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .filter-option:hover {
+      border-color: #8b9989;
+      background: #fffefa;
+    }
+
+    .filter-option.is-active {
+      color: #fff;
+      border-color: var(--forest);
+      background: var(--forest);
+    }
+
+    .filter-option em {
+      color: #96998f;
+      font-size: 9px;
+      font-style: normal;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-option.is-active em {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .filter-option.is-active[data-filter-value="药食两用"] {
+      color: var(--forest-deep);
+      border-color: #d4b96f;
+      background: #f3e3b6;
+    }
+
+    .filter-option.is-active[data-filter-value="药食两用"] em {
+      color: #687353;
+    }
+
+    .results-column {
+      min-width: 0;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border: 1px solid #c9c5b8;
+      border-radius: 6px;
+      background: rgba(255, 254, 250, 0.88);
+      box-shadow: 0 3px 12px rgba(27, 45, 30, 0.025);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(31, 81, 53, 0.09);
+    }
+
+    .search-box > .icon {
+      width: 19px;
+      height: 19px;
+      margin-left: 15px;
+      color: var(--forest);
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 49px;
+      padding: 0 44px 0 11px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font-size: 14px;
+    }
+
+    .search-box input::placeholder {
+      color: #898d84;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      display: none;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: #6d746b;
+      background: #e8e6df;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .search-clear .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .search-box.has-value .search-clear {
+      display: grid;
+    }
+
+    .mobile-filter-trigger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 94px;
+      padding: 0 14px;
+      border: 1px solid var(--forest);
+      border-radius: 6px;
+      color: #fff;
+      background: var(--forest);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .filter-badge {
+      min-width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--forest-deep);
+      background: #e6d5b6;
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-toolbar {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-count {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .result-count strong {
+      margin-right: 3px;
+      color: var(--forest-deep);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .favorites-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid #cfcabc;
+      border-radius: 4px;
+      color: #596158;
+      background: transparent;
+      font-size: 11px;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .favorites-toggle .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .favorites-toggle:hover,
+    .favorites-toggle[aria-pressed="true"] {
+      color: var(--forest-deep);
+      border-color: #98a497;
+      background: #e6ebe2;
+    }
+
+    .favorites-toggle[aria-pressed="true"] .icon {
+      fill: var(--forest);
+    }
+
+    .active-filters {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 0 2px;
+    }
+
+    .active-filters.has-items {
+      display: flex;
+    }
+
+    .active-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 27px;
+      padding: 0 7px 0 9px;
+      border: 1px solid #c8d1c4;
+      border-radius: 3px;
+      color: var(--forest);
+      background: #e8eee5;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .active-filter .icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 24px 18px;
+      padding-top: 22px;
+    }
+
+    .plant-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #d8d3c6;
+      border-radius: 8px;
+      background: var(--card);
+      box-shadow: 0 5px 18px rgba(30, 47, 33, 0.035);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .plant-card:hover {
+      border-color: #a9b3a6;
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .plant-card.is-toxic {
+      border-color: rgba(166, 58, 44, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(166, 58, 44, 0.16);
+    }
+
+    .plant-card.is-toxic:hover {
+      border-color: var(--red);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #dde4d9;
+    }
+
+    .media-art {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .media-art > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.2, 0.72, 0.24, 1);
+    }
+
+    .plant-card:hover .media-art > img {
+      transform: scale(1.035);
+    }
+
+    .image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #647460;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.42), transparent 30%),
+        linear-gradient(145deg, #e4e9dd, #d2ddce);
+    }
+
+    .image-placeholder svg {
+      width: 72px;
+      height: 62px;
+      opacity: 0.72;
+    }
+
+    .image-placeholder span {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+    }
+
+    .card-index {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      min-width: 37px;
+      height: 23px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 7px;
+      color: #fff;
+      background: rgba(16, 36, 22, 0.69);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(5px);
+    }
+
+    .card-favorite {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(17, 35, 22, 0.5);
+      cursor: pointer;
+      backdrop-filter: blur(7px);
+      transition: color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .card-favorite:hover {
+      transform: scale(1.06);
+    }
+
+    .card-favorite .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .card-favorite.is-favorite {
+      color: #fff;
+      border-color: #e7d4ae;
+      background: var(--ochre);
+    }
+
+    .card-favorite.is-favorite .icon {
+      fill: currentColor;
+    }
+
+    .toxic-flag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 23px;
+      padding: 0 8px;
+      border-radius: 3px;
+      color: #fff;
+      background: var(--red);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .toxic-flag .icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .card-body {
+      padding: 14px 14px 15px;
+    }
+
+    .card-taxon {
+      margin: 0 0 5px;
+      overflow: hidden;
+      color: #748076;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-name {
+      margin: 0;
+      overflow: hidden;
+      color: var(--forest-deep);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-latin {
+      min-height: 17px;
+      margin: 3px 0 0;
+      overflow: hidden;
+      color: #7e847c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      font-style: italic;
+      line-height: 1.45;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-tags {
+      min-height: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #ece9e0;
+    }
+
+    .card-tag {
+      padding: 2px 6px;
+      border-radius: 2px;
+      color: #52664f;
+      background: #edf1e9;
+      font-size: 9px;
+      line-height: 1.55;
+    }
+
+    .card-tag.is-more {
+      color: #7c7467;
+      background: #f1eee6;
+    }
+
+    .card-tag.is-food {
+      color: #245633;
+      border: 1px solid #dec98f;
+      background: #f3e3b6;
+    }
+
+    .empty-state {
+      padding: 72px 20px 88px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border: 1px solid #c7cec4;
+      border-radius: 50%;
+      color: #71806c;
+      background: #e9ede5;
+    }
+
+    .empty-icon .icon {
+      width: 31px;
+      height: 31px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 7px;
+      font-family: var(--serif);
+      font-size: 21px;
+      letter-spacing: 0.06em;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .empty-reset {
+      margin-top: 18px;
+      padding: 8px 15px;
+      border: 1px solid var(--forest);
+      border-radius: 4px;
+      color: #fff;
+      background: var(--forest);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .site-footer {
+      position: relative;
+      overflow: hidden;
+      color: rgba(255, 255, 255, 0.72);
+      background: var(--forest-deep);
+    }
+
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -65px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255, 255, 255, 0.02), 0 0 0 110px rgba(255, 255, 255, 0.018);
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--page), calc(100% - 72px));
+      margin: 0 auto;
+      padding: 46px 0 38px;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0.15em;
+    }
+
+    .footer-brand .icon {
+      width: 24px;
+      height: 24px;
+      color: #dbc79f;
+    }
+
+    .disclaimer {
+      max-width: 690px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .disclaimer strong {
+      color: #e2d3b5;
+      font-weight: 600;
+    }
+
+    .footer-meta {
+      padding-left: 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-meta p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 2.1;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-meta span {
+      display: block;
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .footer-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 45;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(20, 54, 34, 0.88);
+      box-shadow: 0 6px 18px rgba(12, 33, 19, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .back-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .back-top .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .sheet-backdrop,
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 24, 15, 0.58);
+      opacity: 0;
+      transition: opacity 200ms ease;
+      backdrop-filter: blur(3px);
+    }
+
+    .sheet-backdrop[hidden],
+    .detail-backdrop[hidden] {
+      display: none;
+    }
+
+    .sheet-backdrop.is-open,
+    .detail-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .filter-sheet {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px 14px 0 0;
+      background: var(--paper);
+      transform: translateY(100%);
+      transition: transform 260ms cubic-bezier(0.22, 0.75, 0.25, 1);
+    }
+
+    .sheet-backdrop.is-open .filter-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 17px 20px 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sheet-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0.1em;
+    }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid #d1ccbe;
+      border-radius: 50%;
+      color: #5f675e;
+      background: #fffefa;
+      cursor: pointer;
+    }
+
+    .icon-button .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 5px 20px 20px;
+    }
+
+    .sheet-body .filter-group {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sheet-body .filter-group + .filter-group {
+      margin-top: 0;
+    }
+
+    .sheet-body .filter-option {
+      min-height: 34px;
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+
+    .sheet-foot {
+      flex: none;
+      display: grid;
+      grid-template-columns: 1fr 1.7fr;
+      gap: 10px;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: rgba(243, 241, 233, 0.97);
+    }
+
+    .sheet-foot button {
+      min-height: 44px;
+      border-radius: 5px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      border: 1px solid #c8c3b5;
+      color: #5c645b;
+      background: transparent;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--forest);
+      color: #fff;
+      background: var(--forest);
+    }
+
+    .detail-backdrop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .detail-dialog {
+      position: relative;
+      width: min(1040px, 100%);
+      height: min(760px, calc(100vh - 56px));
+      max-height: min(760px, calc(100vh - 56px));
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 30px 100px rgba(5, 18, 9, 0.32);
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .detail-backdrop.is-open .detail-dialog {
+      opacity: 1;
+      transform: none;
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      background: rgba(17, 38, 23, 0.66);
+      backdrop-filter: blur(7px);
+    }
+
+    .detail-layout {
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr);
+    }
+
+    .gallery-panel {
+      position: relative;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #dfe6da;
+    }
+
+    .gallery-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #dce4d7;
+    }
+
+    .gallery-stage > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-stage .image-placeholder svg {
+      width: 112px;
+      height: 96px;
+    }
+
+    .gallery-stage .image-placeholder span {
+      font-size: 12px;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      min-width: 50px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      padding: 0 9px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 3px;
+      color: #fff;
+      background: rgba(15, 33, 20, 0.61);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(6px);
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 38px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 4px;
+      color: #fff;
+      background: rgba(14, 32, 19, 0.45);
+      cursor: pointer;
+      transform: translateY(-50%);
+      backdrop-filter: blur(5px);
+    }
+
+    .gallery-nav[hidden] {
+      display: none;
+    }
+
+    .gallery-nav.prev {
+      left: 12px;
+    }
+
+    .gallery-nav.next {
+      right: 12px;
+    }
+
+    .gallery-thumbs {
+      flex: none;
+      min-height: 90px;
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      background: #1d3c28;
+      scrollbar-width: none;
+    }
+
+    .gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-thumb {
+      position: relative;
+      flex: 0 0 76px;
+      height: 66px;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 3px;
+      background: #52644f;
+      cursor: pointer;
+      opacity: 0.58;
+      transition: opacity 150ms ease, border-color 150ms ease;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumb.is-active {
+      border-color: #decba4;
+      opacity: 1;
+    }
+
+    .gallery-thumbs .gallery-thumb:hover {
+      opacity: 1;
+    }
+
+    .detail-info {
+      height: 100%;
+      min-width: 0;
+      overflow-y: auto;
+      background: #fffefa;
+      scrollbar-width: thin;
+      scrollbar-color: #bdb7a8 transparent;
+    }
+
+    .detail-content {
+      padding: 48px 42px 32px;
+    }
+
+    .detail-kicker {
+      margin: 0 0 10px;
+      color: var(--ochre);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .detail-name {
+      margin: 0;
+      padding-right: 26px;
+      color: var(--forest-deep);
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-latin {
+      margin: 7px 0 0;
+      color: #747c73;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .detail-taxon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 18px;
+    }
+
+    .detail-taxon span {
+      padding: 4px 8px;
+      border: 1px solid #dcd7c9;
+      border-radius: 3px;
+      color: #60685e;
+      background: #f5f2e9;
+      font-size: 10px;
+    }
+
+    .toxic-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 11px 12px;
+      border: 1px solid #e4b9b2;
+      border-radius: 5px;
+      color: #8c3025;
+      background: var(--red-pale);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .toxic-alert[hidden] {
+      display: none;
+    }
+
+    .toxic-alert .icon {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+    }
+
+    .toxic-alert strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .efficacy-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 18px;
+    }
+
+    .efficacy-pill {
+      padding: 4px 9px;
+      border-radius: 3px;
+      color: #52644e;
+      background: #e8eee3;
+      font-size: 10px;
+    }
+
+    .efficacy-pill.is-food {
+      color: #245633;
+      border: 1px solid #dec98f;
+      background: #f3e3b6;
+    }
+
+    .detail-section {
+      margin-top: 27px;
+      padding-top: 22px;
+      border-top: 1px solid #e5e1d6;
+    }
+
+    .detail-section h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 9px;
+      color: var(--forest-deep);
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-section h3::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: var(--ochre);
+    }
+
+    .detail-section p {
+      margin: 0;
+      color: #4c564c;
+      font-size: 12.5px;
+      line-height: 1.95;
+      text-align: justify;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .detail-favorite {
+      min-height: 42px;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--forest);
+      border-radius: 5px;
+      color: #fff;
+      background: var(--forest);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .detail-favorite.is-favorite {
+      color: var(--forest-deep);
+      border-color: #d8c39a;
+      background: #efe4cf;
+    }
+
+    .detail-favorite .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .detail-favorite.is-favorite .icon {
+      fill: currentColor;
+    }
+
+    .detail-footnote {
+      margin: 15px 0 0;
+      color: #969083;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 300;
+      min-width: 142px;
+      padding: 10px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 5px;
+      color: #fff;
+      background: rgba(20, 54, 34, 0.94);
+      box-shadow: 0 10px 32px rgba(8, 25, 13, 0.24);
+      font-size: 12px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 901px) {
+      .sheet-backdrop {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .atlas-layout {
+        grid-template-columns: 216px minmax(0, 1fr);
+        gap: 30px;
+      }
+
+      .plant-grid {
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        gap: 20px 15px;
+      }
+
+      .detail-layout {
+        grid-template-columns: minmax(0, 0.95fr) minmax(370px, 1.05fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .site-nav,
+      .hero-inner,
+      .verse-inner,
+      .atlas,
+      .footer-inner {
+        width: calc(100% - 40px);
+      }
+
+      .hero {
+        min-height: 495px;
+      }
+
+      .site-nav {
+        height: 70px;
+      }
+
+      .hero-inner {
+        min-height: 425px;
+        padding: 52px 0 34px;
+      }
+
+      .hero-copy {
+        max-width: 440px;
+      }
+
+      .hero-bottom {
+        margin-top: 35px;
+      }
+
+      .hero-location {
+        display: none;
+      }
+
+      .atlas {
+        padding-top: 50px;
+      }
+
+      .atlas-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .filter-rail {
+        display: none;
+      }
+
+      .mobile-filter-trigger {
+        display: inline-flex;
+      }
+
+      .plant-grid {
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .footer-meta {
+        padding-top: 22px;
+        padding-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .brand-copy b {
+        font-size: 17px;
+      }
+
+      .brand-copy small {
+        display: none;
+      }
+
+      .nav-link:first-child {
+        display: none;
+      }
+
+      .nav-link {
+        padding: 0 8px;
+      }
+
+      .hero {
+        min-height: 455px;
+        background:
+          linear-gradient(90deg, rgba(12, 28, 17, 0.8) 0%, rgba(12, 28, 17, 0.42) 68%, rgba(12, 28, 17, 0.18) 100%),
+          linear-gradient(0deg, rgba(10, 25, 15, 0.72) 0%, rgba(10, 25, 15, 0.06) 74%),
+          url("bg.jpg") 84% center / cover no-repeat;
+      }
+
+      .hero-inner {
+        min-height: 385px;
+        padding: 44px 0 28px;
+      }
+
+      .title-main {
+        font-size: clamp(38px, 11.2vw, 48px);
+        line-height: 1.16;
+      }
+
+      .title-sub {
+        gap: 10px;
+        margin-top: 12px;
+        font-size: 16px;
+        letter-spacing: 0.15em;
+      }
+
+      .title-sub::after {
+        width: 30px;
+      }
+
+      .hero-copy {
+        max-width: 310px;
+        margin-top: 18px;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .hero-kicker {
+        margin-bottom: 13px;
+        font-size: 9px;
+      }
+
+      .hero-stat {
+        min-width: 0;
+        padding-right: 22px;
+      }
+
+      .hero-stat + .hero-stat {
+        padding-left: 22px;
+      }
+
+      .hero-stat strong {
+        font-size: 22px;
+      }
+
+      .hero-stat span {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
+      .verse-inner {
+        min-height: 52px;
+      }
+
+      .verse-source {
+        display: none;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        font-size: 28px;
+      }
+
+      .section-note {
+        max-width: 180px;
+        margin-top: 25px;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .atlas {
+        padding: 42px 0 62px;
+      }
+
+      .search-box input {
+        height: 46px;
+        font-size: 13px;
+      }
+
+      .mobile-filter-trigger {
+        min-width: 82px;
+        padding: 0 10px;
+      }
+
+      .results-toolbar {
+        padding-bottom: 10px;
+      }
+
+      .plant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px 11px;
+        padding-top: 18px;
+      }
+
+      .card-body {
+        padding: 11px 10px 12px;
+      }
+
+      .card-name {
+        font-size: 17px;
+      }
+
+      .card-taxon {
+        font-size: 9px;
+      }
+
+      .card-latin {
+        font-size: 10px;
+      }
+
+      .card-favorite {
+        top: 7px;
+        right: 7px;
+        width: 30px;
+        height: 30px;
+      }
+
+      .card-index {
+        top: 8px;
+        left: 8px;
+      }
+
+      .toxic-flag {
+        left: 7px;
+        bottom: 7px;
+      }
+
+      .image-placeholder svg {
+        width: 54px;
+        height: 48px;
+      }
+
+      .platform-note {
+        display: none;
+      }
+
+      .detail-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .detail-dialog {
+        width: 100%;
+        height: 93dvh;
+        max-height: 93dvh;
+        border: 0;
+        border-radius: 14px 14px 0 0;
+        transform: translateY(40px);
+      }
+
+      .detail-layout {
+        display: block;
+        height: 100%;
+        min-height: 0;
+        max-height: 93dvh;
+        overflow-y: auto;
+      }
+
+      .gallery-panel {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+      }
+
+      .gallery-stage {
+        flex: none;
+        min-height: 0;
+        height: clamp(210px, 54vw, 270px);
+      }
+
+      .gallery-thumbs {
+        min-height: 72px;
+        padding: 8px 10px;
+      }
+
+      .gallery-thumb {
+        flex-basis: 60px;
+        height: 54px;
+      }
+
+      .detail-info {
+        height: auto;
+        overflow: visible;
+      }
+
+      .detail-content {
+        padding: 30px 20px calc(26px + env(safe-area-inset-bottom));
+      }
+
+      .detail-name {
+        padding-right: 0;
+        font-size: 28px;
+      }
+
+      .detail-close {
+        top: 10px;
+        right: 10px;
+      }
+
+      .footer-inner {
+        padding: 35px 0 calc(30px + env(safe-area-inset-bottom));
+      }
+
+      .footer-line {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .site-nav,
+      .hero-inner,
+      .verse-inner,
+      .atlas,
+      .footer-inner {
+        width: calc(100% - 28px);
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-copy b {
+        font-size: 15px;
+      }
+
+      .nav-link {
+        font-size: 11px;
+      }
+
+      .hero-stat {
+        padding-right: 15px;
+      }
+
+      .hero-stat + .hero-stat {
+        padding-left: 15px;
+      }
+
+      .section-note {
+        display: none;
+      }
+
+      .plant-grid {
+        gap: 10px 8px;
+      }
+
+      .card-body {
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+
+      .card-name {
+        font-size: 16px;
+      }
+
+      .card-tags {
+        gap: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="site-nav" aria-label="主导航">
+      <a class="brand" href="#" aria-label="泰山药用植物首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M19.5 4.5C12.9 4.7 7.7 7.8 5.4 13.1c-1.1 2.5-.8 4.8.4 6.2"></path>
+            <path d="M5.8 19.3c.8-4.4 3.8-8 8.8-10.3"></path>
+            <path d="M8.7 14.6c.1-2.4 1.2-4.4 3.3-5.9 1.4-1 3.1-1.5 5-1.6-.1 2.1-.7 3.7-1.8 5-1.4 1.7-3.6 2.5-6.5 2.5Z"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <b>泰山本草</b>
+          <small>Taishan medicinal flora</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#atlas">
+          植物图鉴
+        </a>
+        <button class="nav-link" id="navFavorites" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4.8A2.3 2.3 0 0 1 8.3 2.5h7.4A2.3 2.3 0 0 1 18 4.8V21l-6-3.6L6 21V4.8Z"></path>
+          </svg>
+          我的收藏
+          <span class="fav-count" id="navFavCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-main">
+        <p class="hero-kicker">Field notes · Mount Tai</p>
+        <h1>
+          <span class="title-main">泰山药用植物</span>
+          <span class="title-sub">野外认药小助手</span>
+        </h1>
+        <p class="hero-copy">岱宗草木，藏于岩壑林泉之间。以山野为卷，以枝叶为字，记录一株本草的形与用。</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-stats" aria-label="资料统计">
+          <div class="hero-stat">
+            <strong id="statSpecies">0</strong>
+            <span>收录物种</span>
+          </div>
+          <div class="hero-stat">
+            <strong id="statImages">0</strong>
+            <span>影像记录</span>
+          </div>
+          <div class="hero-stat">
+            <strong>550</strong>
+            <span>收录目标</span>
+          </div>
+        </div>
+
+        <div class="hero-location">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="2.6"></circle>
+          </svg>
+          山东 · 泰安 / 泰山山地
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="verse-band" aria-label="泰山诗句">
+    <div class="verse-inner">
+      <p class="verse-text">岱宗夫如何，齐鲁青未了。</p>
+      <span class="verse-source">杜甫《望岳》</span>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <section class="atlas" id="atlas" aria-labelledby="atlasTitle">
+      <header class="section-head">
+        <div>
+          <span class="section-label">Field atlas / 01</span>
+          <h2 id="atlasTitle">本草图鉴</h2>
+        </div>
+        <p class="section-note">一叶一果，皆可循山野与典籍相认。</p>
+      </header>
+
+      <div class="atlas-layout">
+        <aside class="filter-rail" aria-label="植物筛选">
+          <div class="filter-title-row">
+            <h3>筛选</h3>
+            <button class="text-button" type="button" data-reset-filters>全部重置</button>
+          </div>
+          <div class="js-filter-panel" id="desktopFilters"></div>
+        </aside>
+
+        <div class="results-column">
+          <div class="search-row">
+            <label class="search-box" id="searchBox">
+              <span class="sr-only">搜索植物</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20.5 20.5-4.2-4.2"></path>
+              </svg>
+              <input id="searchInput" type="search" placeholder="搜索物种、学名、科属、功效或分布" autocomplete="off">
+              <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18"></path>
+                </svg>
+              </button>
+            </label>
+
+            <button class="mobile-filter-trigger" id="openFilters" type="button" aria-haspopup="dialog">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M7 12h10M10 17h4"></path>
+              </svg>
+              筛选
+              <span class="filter-badge" id="filterBadge">0</span>
+            </button>
+          </div>
+
+          <div class="results-toolbar">
+            <p class="result-count" aria-live="polite"><strong id="resultCount">0</strong> 种植物</p>
+            <button class="favorites-toggle" id="favoritesOnly" type="button" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4.8A2.3 2.3 0 0 1 8.3 2.5h7.4A2.3 2.3 0 0 1 18 4.8V21l-6-3.6L6 21V4.8Z"></path>
+              </svg>
+              只看收藏
+            </button>
+          </div>
+
+          <div class="active-filters" id="activeFilters" aria-label="已选筛选条件"></div>
+
+          <div class="plant-grid" id="plantGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M19.5 4.5C12.9 4.7 7.7 7.8 5.4 13.1c-1.1 2.5-.8 4.8.4 6.2"></path>
+                <path d="M5.8 19.3c.8-4.4 3.8-8 8.8-10.3"></path>
+                <path d="M8.7 14.6c.1-2.4 1.2-4.4 3.3-5.9 1.4-1 3.1-1.5 5-1.6-.1 2.1-.7 3.7-1.8 5-1.4 1.7-3.6 2.5-6.5 2.5Z"></path>
+              </svg>
+            </div>
+            <h3>未找到相符的本草</h3>
+            <p>试试更短的名称，或移除部分筛选条件。</p>
+            <button class="empty-reset" type="button" data-reset-filters>查看全部植物</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div>
+          <div class="footer-brand">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.5 4.5C12.9 4.7 7.7 7.8 5.4 13.1c-1.1 2.5-.8 4.8.4 6.2"></path>
+              <path d="M5.8 19.3c.8-4.4 3.8-8 8.8-10.3"></path>
+            </svg>
+            泰山本草
+          </div>
+          <p class="disclaimer"><strong>学习与科普用途：</strong>本页面仅供药用植物野外实习、校园百草园学习和科普参考。所有物种信息及中药药用记载均为学术资料，不构成用药、治疗或饮食建议。野生植物请勿随意采食；观察有毒植物时应注意防护。如有健康问题，请咨询专业医疗人员。</p>
+        </div>
+        <div class="footer-meta">
+          <p>资料版本：图鉴数据 v1.1<span>Data version</span></p>
+          <p>收录范围：泰山山地及周边教学点<span>Coverage</span></p>
+          <p>分类口径：传统恩格勒系统；APG 名称另行标注<span>Taxonomy</span></p>
+        </div>
+      </div>
+      <div class="footer-line">
+        <span>TAISHAN MEDICINAL PLANT FIELD GUIDE</span>
+        <span class="platform-note">静态网页 · 本地收藏 · 无需服务器</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 15 6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <div class="sheet-backdrop" id="filterBackdrop" hidden>
+    <section class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterSheetTitle">
+      <div class="sheet-head">
+        <h2 id="filterSheetTitle">筛选植物</h2>
+        <button class="icon-button" id="closeFilters" type="button" aria-label="关闭筛选">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="js-filter-panel" id="mobileFilters"></div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn-secondary" type="button" data-reset-filters>重置</button>
+        <button class="btn-primary" id="applyFilters" type="button">查看结果</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="detail-backdrop" id="detailBackdrop" hidden>
+    <article class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailName" tabindex="-1">
+      <button class="icon-button detail-close" id="detailClose" type="button" aria-label="关闭详情">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+
+      <div class="detail-layout">
+        <section class="gallery-panel" aria-label="植物图片">
+          <div class="gallery-stage" id="galleryStage"></div>
+          <button class="gallery-nav prev" id="galleryPrev" type="button" aria-label="上一张图片">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 6-6 6 6 6"></path>
+            </svg>
+          </button>
+          <button class="gallery-nav next" id="galleryNext" type="button" aria-label="下一张图片">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 6 6 6-6 6"></path>
+            </svg>
+          </button>
+          <div class="gallery-counter" id="galleryCounter"></div>
+          <div class="gallery-thumbs" id="galleryThumbs"></div>
+        </section>
+
+        <section class="detail-info">
+          <div class="detail-content">
+            <p class="detail-kicker" id="detailKicker"></p>
+            <h2 class="detail-name" id="detailName"></h2>
+            <p class="detail-latin" id="detailLatin"></p>
+            <div class="detail-taxon" id="detailTaxon"></div>
+
+            <div class="toxic-alert" id="toxicAlert" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.3 3.7 2.4 17.4A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.6L13.7 3.7a2 2 0 0 0-3.4 0Z"></path>
+                <path d="M12 9v4M12 17h.01"></path>
+              </svg>
+              <div><strong>有毒植物，请勿采食</strong>观察时避免入口、入眼及汁液直接接触，药用须经规范炮制并由专业人员指导。</div>
+            </div>
+
+            <div class="efficacy-row" id="detailEfficacy"></div>
+
+            <div class="detail-section">
+              <h3>野外辨识</h3>
+              <p id="detailFeatures"></p>
+            </div>
+            <div class="detail-section">
+              <h3>药用记载</h3>
+              <p id="detailMedicinal"></p>
+            </div>
+            <div class="detail-section">
+              <h3>分布记录</h3>
+              <p id="detailLocation"></p>
+            </div>
+
+            <div class="detail-actions">
+              <button class="detail-favorite" id="detailFavorite" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4.8A2.3 2.3 0 0 1 8.3 2.5h7.4A2.3 2.3 0 0 1 18 4.8V21l-6-3.6L6 21V4.8Z"></path>
+                </svg>
+                <span id="detailFavoriteText">收藏本种</span>
+              </button>
+            </div>
+            <p class="detail-footnote">图片文件名：<span id="detailImageHint"></span></p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="plants.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const records = Array.isArray(window.PLANTS) ? window.PLANTS : [];
+      const LIFE_FORMS = ["乔木", "灌木", "草本", "藤本", "蕨类", "苔藓菌类"];
+      const GROUPS = ["裸子植物", "双子叶植物", "单子叶植物", "蕨类", "苔藓菌类"];
+      const EFFICACY_GROUPS = [
+        { label: "解表药", values: ["解表药"] },
+        { label: "清热药", values: ["清热药", "清热解毒"] },
+        { label: "活血化瘀", values: ["活血化瘀"] },
+        { label: "止咳化痰", values: ["止咳化痰"] },
+        { label: "利水渗湿", values: ["利水渗湿"] },
+        { label: "泻下药", values: ["泻下药"] },
+        { label: "温中理气", values: ["温中理气"] },
+        { label: "祛风除湿", values: ["祛风除湿"] },
+        { label: "止血收敛", values: ["止血收敛"] },
+        { label: "补益药", values: ["补益药", "补益类"] },
+        { label: "安神药", values: ["安神药"] },
+        { label: "消食驱虫", values: ["消食驱虫", "驱虫"] },
+        { label: "药食两用", values: ["药食两用"] }
+      ];
+      const FAVORITES_KEY = "taishan-medicinal-plants:favorites:v1";
+
+      const state = {
+        keyword: "",
+        filters: { life: "", group: "", efficacy: "" },
+        favoriteOnly: false
+      };
+
+      const elements = {
+        navFavorites: document.getElementById("navFavorites"),
+        navFavCount: document.getElementById("navFavCount"),
+        statSpecies: document.getElementById("statSpecies"),
+        statImages: document.getElementById("statImages"),
+        grid: document.getElementById("plantGrid"),
+        empty: document.getElementById("emptyState"),
+        resultCount: document.getElementById("resultCount"),
+        searchBox: document.getElementById("searchBox"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        favoritesOnly: document.getElementById("favoritesOnly"),
+        activeFilters: document.getElementById("activeFilters"),
+        desktopFilters: document.getElementById("desktopFilters"),
+        mobileFilters: document.getElementById("mobileFilters"),
+        filterBadge: document.getElementById("filterBadge"),
+        openFilters: document.getElementById("openFilters"),
+        closeFilters: document.getElementById("closeFilters"),
+        applyFilters: document.getElementById("applyFilters"),
+        filterBackdrop: document.getElementById("filterBackdrop"),
+        detailBackdrop: document.getElementById("detailBackdrop"),
+        detailDialog: document.querySelector(".detail-dialog"),
+        detailClose: document.getElementById("detailClose"),
+        detailKicker: document.getElementById("detailKicker"),
+        detailName: document.getElementById("detailName"),
+        detailLatin: document.getElementById("detailLatin"),
+        detailTaxon: document.getElementById("detailTaxon"),
+        toxicAlert: document.getElementById("toxicAlert"),
+        detailEfficacy: document.getElementById("detailEfficacy"),
+        detailFeatures: document.getElementById("detailFeatures"),
+        detailMedicinal: document.getElementById("detailMedicinal"),
+        detailLocation: document.getElementById("detailLocation"),
+        detailFavorite: document.getElementById("detailFavorite"),
+        detailFavoriteText: document.getElementById("detailFavoriteText"),
+        detailImageHint: document.getElementById("detailImageHint"),
+        galleryStage: document.getElementById("galleryStage"),
+        galleryCounter: document.getElementById("galleryCounter"),
+        galleryThumbs: document.getElementById("galleryThumbs"),
+        galleryPrev: document.getElementById("galleryPrev"),
+        galleryNext: document.getElementById("galleryNext"),
+        backTop: document.getElementById("backTop"),
+        toast: document.getElementById("toast")
+      };
+
+      const iconPaths = {
+        close: '<path d="m6 6 12 12M18 6 6 18"></path>',
+        heart: '<path d="M6 4.8A2.3 2.3 0 0 1 8.3 2.5h7.4A2.3 2.3 0 0 1 18 4.8V21l-6-3.6L6 21V4.8Z"></path>',
+        shield: '<path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z"></path><path d="M12 8v4M12 16h.01"></path>',
+        leaf: '<path d="M19.5 4.5C12.9 4.7 7.7 7.8 5.4 13.1c-1.1 2.5-.8 4.8.4 6.2"></path><path d="M5.8 19.3c.8-4.4 3.8-8 8.8-10.3"></path>'
+      };
+
+      let favorites = new Set();
+      let currentPlant = null;
+      let galleryIndex = 0;
+      let lastFocused = null;
+      let toastTimer = 0;
+
+      function icon(name, className = "icon") {
+        return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name] || ""}</svg>`;
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function readFavorites() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+          return new Set(Array.isArray(stored) ? stored.map(String) : []);
+        } catch (error) {
+          return new Set();
+        }
+      }
+
+      function saveFavorites() {
+        try {
+          localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+        } catch (error) {
+          // Local storage can be unavailable in privacy-restricted browser modes.
+        }
+      }
+
+      function imagePlaceholder(lifeForm, label = "图片待添加") {
+        const safeLifeForm = escapeHTML(lifeForm || "植物");
+        let drawing = "";
+
+        if (lifeForm === "乔木") {
+          drawing = `
+            <path d="M80 116V64M80 90 57 74M80 78 103 62M80 105 62 96"></path>
+            <path d="M53 67c-4-16 10-26 24-20 3-13 21-17 30-6 15-4 25 9 19 21-8 13-26 15-43 11-12-2-24-1-30-6Z"></path>
+            <circle cx="104" cy="56" r="12"></circle>
+          `;
+        } else if (lifeForm === "灌木") {
+          drawing = `
+            <path d="M80 116V70M80 92 56 78M80 84 105 69M80 102 60 99M80 75 91 52"></path>
+            <path d="M44 84c-3-14 8-24 20-21 3-15 22-18 31-7 14-5 28 6 24 20-4 13-19 20-37 18-15-1-32 3-38-10Z"></path>
+            <circle cx="106" cy="57" r="10"></circle>
+          `;
+        } else if (lifeForm === "藤本") {
+          drawing = `
+            <path d="M40 116c30-4 16-33 39-36 24-4 21-27 44-31 12-2 21 4 23 14"></path>
+            <path d="M79 80c-3-13 7-23 19-20 2-12 17-18 26-10 11 9 5 26-10 31-12 4-25 3-35-1Z"></path>
+            <path d="M57 102c11-1 19 7 17 17-10 3-20-4-20-13"></path>
+            <path d="M120 51c5-8 16-9 22-2-3 9-14 13-22 7"></path>
+          `;
+        } else if (lifeForm === "蕨类") {
+          drawing = `
+            <path d="M80 116V35"></path>
+            <path d="M80 102 52 85M80 91l31-19M80 78 43 57M80 66l39-24M80 53 53 35M80 43l24-16"></path>
+            <path d="M65 91c-11 1-18-6-18-15M98 83c11 1 18-6 18-15M57 64C45 65 38 57 39 48M111 52c11 1 17-7 16-15"></path>
+          `;
+        } else if (lifeForm === "苔藓菌类") {
+          drawing = `
+            <path d="M80 114V82M54 114V91M108 114V91M43 114h74"></path>
+            <path d="M51 91c0-9 6-15 13-15s13 6 13 15H51ZM94 91c0-13 7-22 17-22s17 9 17 22H94Z"></path>
+            <path d="M64 114c-7-16-4-30 5-42 7 10 11 26 6 42M103 114c2-10 7-16 14-22"></path>
+          `;
+        } else {
+          drawing = `
+            <path d="M80 116V66M80 96 52 78M80 85l29-18M80 73l-22-16M80 65l16-20"></path>
+            <path d="M80 70c-2-25 13-42 36-45-1 24-11 39-36 45Z"></path>
+            <path d="M76 91c-24 1-40-11-45-31 24-3 39 7 45 31Z"></path>
+            <path d="M82 86c20-3 33-15 34-33-19 0-31 10-34 33Z"></path>
+          `;
+        }
+
+        return `
+          <div class="image-placeholder" aria-label="${safeLifeForm}图片暂缺">
+            <svg viewBox="0 0 160 140" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>
+            <span>${escapeHTML(label)}</span>
+          </div>
+        `;
+      }
+
+      function plantImageURL(fileName) {
+        return `images/${encodeURIComponent(fileName)}`;
+      }
+
+      function countForOption(key, value) {
+        if (key === "life") {
+          return records.filter((plant) => plant.lifeForm === value).length;
+        }
+        if (key === "group") {
+          return records.filter((plant) => plant.group === value).length;
+        }
+        if (key === "efficacy") {
+          const group = EFFICACY_GROUPS.find((item) => item.label === value);
+          const accepted = group ? group.values : [value];
+          return records.filter((plant) => (plant.efficacy || []).some((item) => accepted.includes(item))).length;
+        }
+        return 0;
+      }
+
+      function filterGroupMarkup(key, title, items, selected) {
+        const options = [
+          `<button class="filter-option ${selected ? "" : "is-active"}" type="button" data-filter-key="${key}" data-filter-value="">全部<em>${records.length}</em></button>`
+        ].concat(items.map((item) => {
+          const value = typeof item === "string" ? item : item.label;
+          const active = selected === value ? " is-active" : "";
+          return `<button class="filter-option${active}" type="button" data-filter-key="${key}" data-filter-value="${escapeHTML(value)}">${escapeHTML(value)}<em>${countForOption(key, value)}</em></button>`;
+        }));
+
+        return `
+          <section class="filter-group">
+            <h4 class="filter-group-head"><span>${key === "life" ? "01" : key === "group" ? "02" : "03"}</span>${title}</h4>
+            <div class="filter-options">${options.join("")}</div>
+          </section>
+        `;
+      }
+
+      function renderFilters() {
+        const markup = [
+          filterGroupMarkup("life", "生活型", LIFE_FORMS, state.filters.life),
+          filterGroupMarkup("group", "分类类群", GROUPS, state.filters.group),
+          filterGroupMarkup("efficacy", "药用功效", EFFICACY_GROUPS, state.filters.efficacy)
+        ].join("");
+
+        elements.desktopFilters.innerHTML = markup;
+        elements.mobileFilters.innerHTML = markup;
+      }
+
+      function matchesEfficacy(plant, selected) {
+        if (!selected) return true;
+        const group = EFFICACY_GROUPS.find((item) => item.label === selected);
+        const accepted = group ? group.values : [selected];
+        return (plant.efficacy || []).some((item) => accepted.includes(item));
+      }
+
+      function searchableText(plant) {
+        return [
+          plant.id,
+          plant.name,
+          plant.latin,
+          plant.family,
+          plant.genus,
+          plant.lifeForm,
+          plant.group,
+          (plant.efficacy || []).join(" "),
+          plant.features,
+          plant.medicinal,
+          plant.location
+        ].join(" ").toLowerCase();
+      }
+
+      function getVisiblePlants() {
+        const keywords = state.keyword
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean);
+
+        return records.filter((plant) => {
+          if (state.favoriteOnly && !favorites.has(String(plant.id))) return false;
+          if (state.filters.life && plant.lifeForm !== state.filters.life) return false;
+          if (state.filters.group && plant.group !== state.filters.group) return false;
+          if (!matchesEfficacy(plant, state.filters.efficacy)) return false;
+          const haystack = searchableText(plant);
+          return keywords.every((keyword) => haystack.includes(keyword));
+        });
+      }
+
+      function cardMarkup(plant) {
+        const images = Array.isArray(plant.images) ? plant.images : [];
+        const favorite = favorites.has(String(plant.id));
+        const allEfficacy = plant.efficacy || [];
+        const efficacy = allEfficacy.includes("药食两用")
+          ? ["药食两用", ...allEfficacy.filter((item) => item !== "药食两用").slice(0, 1)]
+          : allEfficacy.slice(0, 2);
+        const moreCount = Math.max(0, allEfficacy.length - efficacy.length);
+        const media = images.length
+          ? `<img src="${plantImageURL(images[0])}" alt="${escapeHTML(plant.name)}" loading="lazy" data-plant-image>`
+          : imagePlaceholder(plant.lifeForm);
+
+        return `
+          <article class="plant-card${plant.toxic ? " is-toxic" : ""}" data-plant-id="${escapeHTML(plant.id)}" tabindex="0" aria-label="查看${escapeHTML(plant.name)}详情">
+            <div class="card-media">
+              <div class="media-art">${media}</div>
+              <span class="card-index">NO.${escapeHTML(String(plant.id).padStart(3, "0"))}</span>
+              <button class="card-favorite${favorite ? " is-favorite" : ""}" type="button" data-favorite-id="${escapeHTML(plant.id)}" aria-label="${favorite ? "取消收藏" : "收藏"}${escapeHTML(plant.name)}" aria-pressed="${favorite}">
+                ${icon("heart")}
+              </button>
+              ${plant.toxic ? `<span class="toxic-flag">${icon("shield")}有毒</span>` : ""}
+            </div>
+            <div class="card-body">
+              <p class="card-taxon">${escapeHTML(plant.family || "科名待补充")} · ${escapeHTML(plant.lifeForm || "生活型待补充")}</p>
+              <h3 class="card-name">${escapeHTML(plant.name)}</h3>
+              <p class="card-latin">${escapeHTML(plant.latin || "学名待补充")}</p>
+              <div class="card-tags">
+                ${efficacy.map((item) => `<span class="card-tag${item === "药食两用" ? " is-food" : ""}">${escapeHTML(item)}</span>`).join("")}
+                ${moreCount ? `<span class="card-tag is-more">+${moreCount}</span>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderActiveFilters() {
+        const chips = [];
+        const labels = { life: "生活型", group: "类群", efficacy: "功效" };
+
+        Object.entries(state.filters).forEach(([key, value]) => {
+          if (!value) return;
+          chips.push(`
+            <button class="active-filter" type="button" data-remove-filter="${key}">
+              ${escapeHTML(labels[key])} · ${escapeHTML(value)}${icon("close")}
+            </button>
+          `);
+        });
+
+        if (state.favoriteOnly) {
+          chips.push(`
+            <button class="active-filter" type="button" data-remove-filter="favoriteOnly">
+              只看收藏${icon("close")}
+            </button>
+          `);
+        }
+
+        elements.activeFilters.innerHTML = chips.join("");
+        elements.activeFilters.classList.toggle("has-items", chips.length > 0);
+      }
+
+      function updateFilterControls() {
+        const activeCount = Object.values(state.filters).filter(Boolean).length;
+        elements.filterBadge.textContent = String(activeCount);
+        elements.favoritesOnly.setAttribute("aria-pressed", String(state.favoriteOnly));
+        elements.favoritesOnly.classList.toggle("is-active", state.favoriteOnly);
+        elements.searchClear.parentElement.classList.toggle("has-value", Boolean(state.keyword));
+      }
+
+      function updateStats() {
+        elements.navFavCount.textContent = String(favorites.size);
+        elements.statSpecies.textContent = String(records.length);
+        elements.statImages.textContent = String(records.reduce((total, plant) => total + (Array.isArray(plant.images) ? plant.images.length : 0), 0));
+      }
+
+      function bindCardImages() {
+        elements.grid.querySelectorAll("[data-plant-image]").forEach((image) => {
+          image.addEventListener("error", () => {
+            const card = image.closest(".plant-card");
+            const plant = records.find((item) => String(item.id) === card?.dataset.plantId);
+            const art = image.closest(".media-art");
+            if (art) art.innerHTML = imagePlaceholder(plant?.lifeForm, "图片待添加");
+          }, { once: true });
+        });
+      }
+
+      function render() {
+        const visible = getVisiblePlants();
+        elements.resultCount.textContent = String(visible.length);
+        elements.grid.innerHTML = visible.map(cardMarkup).join("");
+        elements.empty.hidden = visible.length !== 0;
+        elements.grid.hidden = visible.length === 0;
+        elements.applyFilters.textContent = `查看 ${visible.length} 种`;
+        renderFilters();
+        renderActiveFilters();
+        updateFilterControls();
+        updateStats();
+        bindCardImages();
+      }
+
+      function resetFilters(closeSheet = false) {
+        state.keyword = "";
+        state.filters = { life: "", group: "", efficacy: "" };
+        state.favoriteOnly = false;
+        elements.searchInput.value = "";
+        render();
+        if (closeSheet) closeFilterSheet();
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        elements.toast.textContent = message;
+        elements.toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(() => {
+          elements.toast.classList.remove("is-visible");
+        }, 1800);
+      }
+
+      function toggleFavorite(id) {
+        const key = String(id);
+        const plant = records.find((item) => String(item.id) === key);
+        if (favorites.has(key)) {
+          favorites.delete(key);
+          showToast("已取消收藏");
+        } else {
+          favorites.add(key);
+          showToast(`已收藏「${plant?.name || "植物"}」`);
+        }
+        saveFavorites();
+        render();
+        if (currentPlant && String(currentPlant.id) === key) updateDetailFavorite();
+      }
+
+      function openFilterSheet() {
+        lastFocused = document.activeElement;
+        elements.filterBackdrop.hidden = false;
+        requestAnimationFrame(() => elements.filterBackdrop.classList.add("is-open"));
+        document.body.classList.add("modal-open");
+        window.setTimeout(() => elements.closeFilters.focus(), 80);
+      }
+
+      function closeFilterSheet() {
+        elements.filterBackdrop.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+        window.setTimeout(() => {
+          elements.filterBackdrop.hidden = true;
+        }, 220);
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      function updateDetailFavorite() {
+        if (!currentPlant) return;
+        const favorite = favorites.has(String(currentPlant.id));
+        elements.detailFavorite.classList.toggle("is-favorite", favorite);
+        elements.detailFavorite.setAttribute("aria-pressed", String(favorite));
+        elements.detailFavoriteText.textContent = favorite ? "已收藏 · 点击取消" : "收藏本种";
+      }
+
+      function renderGallery() {
+        if (!currentPlant) return;
+        const images = Array.isArray(currentPlant.images) ? currentPlant.images : [];
+        elements.galleryPrev.hidden = images.length < 2;
+        elements.galleryNext.hidden = images.length < 2;
+
+        if (!images.length) {
+          elements.galleryStage.innerHTML = imagePlaceholder(currentPlant.lifeForm, "图片待添加");
+          elements.galleryCounter.textContent = "0 / 0";
+          elements.galleryThumbs.innerHTML = "";
+          return;
+        }
+
+        galleryIndex = (galleryIndex + images.length) % images.length;
+        elements.galleryStage.innerHTML = `
+          <img src="${plantImageURL(images[galleryIndex])}" alt="${escapeHTML(currentPlant.name)}，第${galleryIndex + 1}张">
+        `;
+        elements.galleryCounter.textContent = `${galleryIndex + 1} / ${images.length}`;
+        elements.galleryThumbs.innerHTML = images.map((fileName, index) => `
+          <button class="gallery-thumb${index === galleryIndex ? " is-active" : ""}" type="button" data-gallery-index="${index}" aria-label="查看第${index + 1}张图片">
+            <img src="${plantImageURL(fileName)}" alt="" loading="lazy">
+          </button>
+        `).join("");
+
+        const mainImage = elements.galleryStage.querySelector("img");
+        mainImage?.addEventListener("error", () => {
+          elements.galleryStage.innerHTML = imagePlaceholder(currentPlant.lifeForm, "图片加载失败");
+        }, { once: true });
+
+        elements.galleryThumbs.querySelectorAll("img").forEach((image) => {
+          image.addEventListener("error", () => {
+            image.closest(".gallery-thumb")?.remove();
+          }, { once: true });
+        });
+      }
+
+      function openDetail(id) {
+        const plant = records.find((item) => String(item.id) === String(id));
+        if (!plant) return;
+        currentPlant = plant;
+        galleryIndex = 0;
+        lastFocused = document.activeElement;
+
+        elements.detailKicker.textContent = `NO.${String(plant.id).padStart(3, "0")} / ${plant.group || "分类待补充"}`;
+        elements.detailName.textContent = plant.name || "名称待补充";
+        elements.detailLatin.textContent = plant.latin || "学名待补充";
+        elements.detailTaxon.innerHTML = [
+          plant.family ? `科 · ${plant.family}` : "",
+          plant.genus ? `属 · ${plant.genus}` : "",
+          plant.lifeForm ? `生活型 · ${plant.lifeForm}` : "",
+          plant.group ? `类群 · ${plant.group}` : ""
+        ].filter(Boolean).map((item) => `<span>${escapeHTML(item)}</span>`).join("");
+        elements.toxicAlert.hidden = !plant.toxic;
+        elements.detailEfficacy.innerHTML = (plant.efficacy || [])
+          .map((item) => `<span class="efficacy-pill${item === "药食两用" ? " is-food" : ""}">${escapeHTML(item)}</span>`)
+          .join("");
+        elements.detailFeatures.textContent = plant.features || "野外辨识特征待补充。";
+        elements.detailMedicinal.textContent = plant.medicinal || "药用记载待补充。";
+        elements.detailLocation.textContent = plant.location || "分布位置待实地记录。";
+        elements.detailImageHint.textContent = plant.images?.[0]
+          || `${String(plant.id).padStart(3, "0")}_${plant.name || "中文名"}.jpg`;
+
+        updateDetailFavorite();
+        renderGallery();
+        elements.detailBackdrop.hidden = false;
+        document.body.classList.add("modal-open");
+        requestAnimationFrame(() => elements.detailBackdrop.classList.add("is-open"));
+        window.setTimeout(() => elements.detailClose.focus(), 80);
+      }
+
+      function closeDetail() {
+        elements.detailBackdrop.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+        window.setTimeout(() => {
+          elements.detailBackdrop.hidden = true;
+        }, 220);
+        currentPlant = null;
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      function stepGallery(direction) {
+        if (!currentPlant) return;
+        const images = Array.isArray(currentPlant.images) ? currentPlant.images : [];
+        if (images.length < 2) return;
+        galleryIndex = (galleryIndex + direction + images.length) % images.length;
+        renderGallery();
+      }
+
+      elements.searchInput.addEventListener("input", (event) => {
+        state.keyword = event.target.value;
+        render();
+      });
+
+      elements.searchClear.addEventListener("click", () => {
+        state.keyword = "";
+        elements.searchInput.value = "";
+        render();
+        elements.searchInput.focus();
+      });
+
+      elements.favoritesOnly.addEventListener("click", () => {
+        state.favoriteOnly = !state.favoriteOnly;
+        render();
+      });
+
+      elements.navFavorites.addEventListener("click", () => {
+        state.favoriteOnly = true;
+        render();
+        document.getElementById("atlas").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      [elements.desktopFilters, elements.mobileFilters].forEach((panel) => {
+        panel.addEventListener("click", (event) => {
+          const option = event.target.closest("[data-filter-key]");
+          if (!option) return;
+          state.filters[option.dataset.filterKey] = option.dataset.filterValue || "";
+          render();
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const resetButton = event.target.closest("[data-reset-filters]");
+        if (resetButton) resetFilters(elements.filterBackdrop.classList.contains("is-open"));
+
+        const removeButton = event.target.closest("[data-remove-filter]");
+        if (removeButton) {
+          const key = removeButton.dataset.removeFilter;
+          if (key === "favoriteOnly") state.favoriteOnly = false;
+          else state.filters[key] = "";
+          render();
+        }
+      });
+
+      elements.grid.addEventListener("click", (event) => {
+        const favoriteButton = event.target.closest("[data-favorite-id]");
+        if (favoriteButton) {
+          event.stopPropagation();
+          toggleFavorite(favoriteButton.dataset.favoriteId);
+          return;
+        }
+        const card = event.target.closest("[data-plant-id]");
+        if (card) openDetail(card.dataset.plantId);
+      });
+
+      elements.grid.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        if (event.target.closest("[data-favorite-id]")) return;
+        const card = event.target.closest("[data-plant-id]");
+        if (card) {
+          event.preventDefault();
+          openDetail(card.dataset.plantId);
+        }
+      });
+
+      elements.openFilters.addEventListener("click", openFilterSheet);
+      elements.closeFilters.addEventListener("click", closeFilterSheet);
+      elements.applyFilters.addEventListener("click", closeFilterSheet);
+
+      elements.filterBackdrop.addEventListener("click", (event) => {
+        if (event.target === elements.filterBackdrop) closeFilterSheet();
+      });
+
+      elements.detailClose.addEventListener("click", closeDetail);
+      elements.detailBackdrop.addEventListener("click", (event) => {
+        if (event.target === elements.detailBackdrop) closeDetail();
+      });
+
+      elements.detailFavorite.addEventListener("click", () => {
+        if (currentPlant) toggleFavorite(currentPlant.id);
+      });
+
+      elements.galleryPrev.addEventListener("click", () => stepGallery(-1));
+      elements.galleryNext.addEventListener("click", () => stepGallery(1));
+
+      elements.galleryThumbs.addEventListener("click", (event) => {
+        const thumb = event.target.closest("[data-gallery-index]");
+        if (!thumb) return;
+        galleryIndex = Number(thumb.dataset.galleryIndex);
+        renderGallery();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (!elements.detailBackdrop.hidden) closeDetail();
+          else if (!elements.filterBackdrop.hidden) closeFilterSheet();
+          else if (state.keyword) {
+            state.keyword = "";
+            elements.searchInput.value = "";
+            render();
+          }
+        }
+
+        if (!elements.detailBackdrop.hidden) {
+          if (event.key === "ArrowLeft") stepGallery(-1);
+          if (event.key === "ArrowRight") stepGallery(1);
+        }
+
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          elements.searchInput.focus();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        elements.backTop.classList.toggle("is-visible", window.scrollY > 540);
+      }, { passive: true });
+
+      elements.backTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      favorites = readFavorites();
+      render();
+    })();
+  </script>
+</body>
+</html>
